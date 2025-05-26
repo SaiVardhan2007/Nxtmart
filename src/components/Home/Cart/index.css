@@ -1,0 +1,204 @@
+.cart-page {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: #f9f9f9;
+}
+
+.cart-item img {
+  width: 100px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.details {
+  flex: 1;
+}
+
+.details h4 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.details p {
+  margin: 4px 0;
+  color: #555;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quantity-control button {
+  padding: 6px 12px;
+  font-size: 16px;
+  background-color: #ddd;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.quantity-control button:hover {
+  background-color: #bbb;
+}
+
+.cart-summary {
+  margin-top: 30px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.clear-cart-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-cart-button:hover {
+  background-color: #c0392b;
+}
+
+.empty-cart {
+  font-size: 18px;
+  color: #555;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.empty-cart-img {
+  width: 100px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+/* Optional: Responsive for mobile */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .cart-summary {
+    text-align: center;
+  }
+}
+
+/* Payment success message */
+.payment-success-message {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cart buttons container */
+.cart-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* Pay Now button */
+.pay-now-button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex: 1;
+  min-width: 120px;
+}
+
+.pay-now-button:hover {
+  background-color: #218838;
+}
+
+.pay-now-button:active {
+  background-color: #1e7e34;
+}
+
+/* Clear Cart button adjustments */
+.clear-cart-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex: 1;
+  min-width: 120px;
+}
+
+.clear-cart-button:hover {
+  background-color: #c82333;
+}
+
+.clear-cart-button:active {
+  background-color: #bd2130;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 480px) {
+  .cart-buttons {
+    flex-direction: column;
+  }
+  
+  .pay-now-button,
+  .clear-cart-button {
+    width: 100%;
+  }
+}
