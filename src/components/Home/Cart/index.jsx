@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import Cookies from "js-cookie";
+import { BeatLoader } from "react-spinners";
 import Header from "../Header";
 import "./index.css";
 
@@ -13,6 +14,7 @@ const Cart = () => {
     return saved ? JSON.parse(saved) : {};
   });
   const [showPaymentSuccess, setShowPaymentSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     fetch(API_URL)
@@ -33,6 +35,11 @@ const Cart = () => {
         });
 
         setProductsMap(map);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching products:", error);
+        setIsLoading(false);
       });
   }, []);
 
@@ -67,6 +74,17 @@ const Cart = () => {
 
   const jwtToken = Cookies.get("jwt_token");
   if (!jwtToken) return <Navigate to="/login" />;
+
+  if (isLoading) {
+    return (
+      <>
+        <Header />
+        <div className="cart-page loader-container">
+          <BeatLoader className="loader" color="#6fa26e" />
+        </div>
+      </>
+    );
+  }
 
   const cartItems = Object.entries(quantities)
     .map(([id, qty]) => {
